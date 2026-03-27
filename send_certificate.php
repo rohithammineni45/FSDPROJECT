@@ -17,7 +17,15 @@ if(!file_exists(__DIR__ . '/PHPMailer/src/PHPMailer.php')){
 /* ✅ USER DATA (Make sure these are set in session) */
 $name  = $_SESSION['user'] ?? 'Student';
 $email = $_SESSION['email'] ?? 'test@gmail.com';
-$score = $_SESSION['score'] ?? '0';
+$score = 0;
+
+if(isset($_SESSION['score'])){
+    if(is_array($_SESSION['score'])){
+        $score = count($_SESSION['score']);  // number of answers
+    } else {
+        $score = $_SESSION['score']; // already numeric
+    }
+}
 
 /* ✅ CREATE CERTIFICATE CONTENT */
 $certificate = "
@@ -66,14 +74,14 @@ try {
     $mail->Host       = 'smtp.gmail.com';
     $mail->SMTPAuth   = true;
 
-    $mail->Username   = 'yourgmail@gmail.com';   // 🔴 CHANGE THIS
-    $mail->Password   = 'your_app_password';     // 🔴 CHANGE THIS (App Password)
+    $mail->Username   = 'rohithammineni5@gmail.com';   // your real Gmail
+$mail->Password   = 'zdzp nyif nake gccj';     // 16-digit app password     // 🔴 CHANGE THIS (App Password)
 
     $mail->SMTPSecure = 'tls';
     $mail->Port       = 587;
 
     // EMAIL DETAILS
-    $mail->setFrom('yourgmail@gmail.com', 'Quiz System');
+    $mail->setFrom($mail->Username, 'Quiz System');
     $mail->addAddress($email, $name);
 
     $mail->isHTML(true);
